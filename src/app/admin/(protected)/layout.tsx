@@ -4,9 +4,11 @@ import { logoutAction } from "../login/actions";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: "◈" },
+  { href: "/admin/orders", label: "Live Orders", icon: "⚡" },
+  { href: "/admin/qr", label: "Table QRs & UPI", icon: "▣" },
   { href: "/admin/products", label: "Products", icon: "🍔" },
   { href: "/admin/categories", label: "Categories", icon: "☰" },
-  { href: "/admin/gallery", label: "Gallery", icon: "▣" },
+  { href: "/admin/gallery", label: "Gallery", icon: "▤" },
   { href: "/admin/enquiries", label: "Franchise Enquiries", icon: "✉" },
   { href: "/admin/location", label: "Location & Hours", icon: "◎" },
   { href: "/admin/settings", label: "Website Settings", icon: "⚙" },
