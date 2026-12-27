@@ -12,7 +12,7 @@ export default function LocationPage() {
       <PageHero
         eyebrow="Location"
         title="Come say hi at the counter"
-        intro="Find us on the map below. Exact address and opening hours are being confirmed and will be pinned here shortly."
+        intro="Find us at Sun Avenue, Manjalpur, Vadodara. Drop by the counter or get directions below."
       />
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[2rem] shadow-lg ring-1 ring-orange-100">

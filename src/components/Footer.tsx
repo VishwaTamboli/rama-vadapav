@@ -61,7 +61,7 @@ export default function Footer() {
         <div>
           <h3 className="font-display text-lg font-bold">Find Us</h3>
           <address className="mt-4 space-y-2.5 text-sm text-cream/70 not-italic">
-            <p>{site.address}</p>
+            <p>{site.address}, {site.city}</p>
             <p>
               Phone: {site.phone ?? CONTACT_PLACEHOLDER}
             </p>
