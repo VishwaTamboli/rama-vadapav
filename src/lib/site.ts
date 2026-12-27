@@ -20,8 +20,8 @@ export const site = {
   facebookUrl: "https://www.facebook.com/",
   youtubeUrl: "https://www.youtube.com/",
   googleMapsEmbed:
-    "https://www.google.com/maps?q=Mumbai,+Maharashtra&output=embed",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mumbai",
+    "https://www.google.com/maps?q=22.264793,73.1817689&z=17&output=embed",
+  mapsUrl: "https://maps.app.goo.gl/JRQbLBVgiz5xaiwH6",
 } as const;
 
 export const CONTACT_PLACEHOLDER = "To be updated";
