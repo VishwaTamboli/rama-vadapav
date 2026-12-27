@@ -21,7 +21,8 @@ export const site = {
   youtubeUrl: "https://www.youtube.com/",
   googleMapsEmbed:
     "https://www.google.com/maps?q=22.264793,73.1817689&z=17&output=embed",
-  mapsUrl: "https://maps.app.goo.gl/JRQbLBVgiz5xaiwH6",
+  mapsUrl:
+    "https://www.google.com/maps/place/RAMA+VADAPAV/@22.2646383,73.1817301,118m/data=!3m1!1e3!4m6!3m5!1s0x395fc70064273b07:0x68aa7d1dcc3de53!8m2!3d22.264793!4d73.1817689!16s%2Fg%2F11z9qjf3_q?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
 } as const;
 
 export const CONTACT_PLACEHOLDER = "To be updated";
