@@ -1,0 +1,15 @@
+# Rama Vadapav — Supabase project config (local dev defaults)
+# Usage: supabase link --project-ref <ref> && supabase db push
+#        supabase start   (local stack, optional)
+project_id = "rama-vadapav"
+
+[api]
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+
+[db]
+port = 54322
+major_version = 15
+
+[storage]
+file_size_limit = "50MiB"
