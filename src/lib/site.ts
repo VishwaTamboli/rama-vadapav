@@ -7,11 +7,11 @@
 export const site = {
   name: "Rama Vadapav",
   tagline: "Mumbai's original street-food favourite",
-  // TODO(owner): confirm address, phone, WhatsApp, email and opening hours.
+  // TODO(owner): confirm email and opening hours.
   address: "Shop no -4, Sun Avenue, Ambe School Rd, Shakti Nagar, Manjalpur",
   city: "Vadodara, Gujarat 390011, India",
-  phone: null as string | null,
-  whatsapp: null as string | null,
+  phone: "+91 8999284761" as string | null,
+  whatsapp: "+91 8999284761" as string | null,
   email: null as string | null,
   // Platform homepages until the owner's store/profile URLs are confirmed.
   zomatoUrl: "https://www.zomato.com/",

@@ -24,7 +24,8 @@ function cleanOptional(value: unknown, max: number): string | null {
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as Record<string, unknown>;
-    const tableNumber = cleanRequired(body.tableNumber, 20);
+    const rawTable = cleanRequired(body.tableNumber, 20);
+    const tableNumber = rawTable || "Counter";
     const customerName = cleanRequired(body.customerName, 80);
     const customerPhone = cleanOptional(body.customerPhone, 20);
     const notes = cleanOptional(body.notes, 250);
@@ -32,9 +33,6 @@ export async function POST(req: Request) {
     const providedToken = typeof body.sessionToken === "string" ? body.sessionToken.trim() : "";
     const incomingItems = normalizeCartItems(body.items);
 
-    if (!tableNumber) {
-      return NextResponse.json({ error: "Please enter your table number." }, { status: 400 });
-    }
     if (!customerName || customerName.length < 2) {
       return NextResponse.json({ error: "Please enter your name for the order." }, { status: 400 });
     }
@@ -143,7 +141,7 @@ export async function POST(req: Request) {
       upiId: upiSettings.upiId,
       merchantName: upiSettings.merchantName,
       amount: Number(insertedOrder.total_amount),
-      note: `Order ${insertedOrder.order_code} T${tableNumber}`,
+      note: `Order ${insertedOrder.order_code}`,
     });
 
     let finalOrder = insertedOrder;

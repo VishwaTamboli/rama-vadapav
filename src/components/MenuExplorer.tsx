@@ -20,7 +20,7 @@ export default function MenuExplorer({
       products.filter(
         (p) => !p.isArchived && (active === "all" || p.categoryId === active),
       ),
-    [active],
+    [active, products],
   );
 
   return (

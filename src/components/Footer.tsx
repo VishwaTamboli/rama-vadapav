@@ -1,14 +1,14 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { site, CONTACT_PLACEHOLDER } from "@/lib/site";
-import { openingHours } from "@/data/content";
 
 const nav = [
-  { href: "/menu", label: "Menu" },
+  { href: "/menu", label: "Our Menu" },
+  { href: "/order", label: "QR Order" },
   { href: "/about", label: "About Us" },
   { href: "/franchise", label: "Franchise" },
-  { href: "/location", label: "Location" },
-  { href: "/contact", label: "Contact" },
+  { href: "/location", label: "Store Locator" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 export default function Footer() {
@@ -17,8 +17,9 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <Logo dark />
-          <p className="mt-4 text-sm leading-relaxed text-cream/70">
-            {site.tagline}. Hot, fresh and made to order — the way Mumbai likes it.
+          <p className="mt-4 text-sm leading-relaxed text-cream/75">
+            Prepared fresh with Amul Butter &amp; Amul Paneer — hot, crisp and made to order,{" "}
+            <span className="font-serif italic">swad jo dil ko chhu jaye.</span>
           </p>
           <div className="mt-5 flex gap-3">
             {[
@@ -41,8 +42,8 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <h3 className="font-display text-lg font-bold">Explore</h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-cream/70">
+          <h3 className="font-display text-base font-bold tracking-wider uppercase">Explore</h3>
+          <ul className="mt-4 space-y-2.5 text-sm text-cream/75">
             {nav.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="hover:text-brand">
@@ -59,8 +60,8 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h3 className="font-display text-lg font-bold">Find Us</h3>
-          <address className="mt-4 space-y-2.5 text-sm text-cream/70 not-italic">
+          <h3 className="font-display text-base font-bold tracking-wider uppercase">Find Us</h3>
+          <address className="mt-4 space-y-2.5 text-sm text-cream/75 not-italic">
             <p>{site.address}, {site.city}</p>
             <p>
               Phone: {site.phone ?? CONTACT_PLACEHOLDER}
@@ -68,22 +69,22 @@ export default function Footer() {
             <p>
               WhatsApp: {site.whatsapp ?? CONTACT_PLACEHOLDER}
             </p>
-            <p>
-              Email: {site.email ?? CONTACT_PLACEHOLDER}
-            </p>
+            {site.email && (
+              <p>
+                Email: {site.email}
+              </p>
+            )}
           </address>
         </div>
 
         <div>
-          <h3 className="font-display text-lg font-bold">Opening Hours</h3>
-          <ul className="mt-4 space-y-1.5 text-sm text-cream/70">
-            {openingHours.map((h) => (
-              <li key={h.day} className="flex justify-between gap-4">
-                <span>{h.day}</span>
-                <span>{h.open ? `${h.open} – ${h.close}` : CONTACT_PLACEHOLDER}</span>
-              </li>
-            ))}
-          </ul>
+          <h3 className="font-display text-base font-bold tracking-wider uppercase">Opening Hours</h3>
+          <p className="mt-4 text-sm font-semibold text-cream/90">
+            11:00 AM – 11:00 PM (Mon – Sun)
+          </p>
+          <p className="mt-2 text-xs text-cream/55">
+            Open all week · 100% Pure Vegetarian
+          </p>
         </div>
       </div>
       <div className="border-t border-cream/10">

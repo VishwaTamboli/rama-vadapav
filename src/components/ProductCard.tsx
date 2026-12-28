@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { categoryById } from "@/data/content";
 import { formatPrice } from "@/lib/format";
@@ -52,9 +53,9 @@ export default function ProductCard({
               formatPrice(product.price)
             )}
           </span>
-          <a href="#order" className="text-sm font-bold text-brand hover:text-brand-dark">
+          <Link href="/order" className="text-sm font-bold text-brand hover:text-brand-dark">
             Order →
-          </a>
+          </Link>
         </div>
       </div>
     </article>

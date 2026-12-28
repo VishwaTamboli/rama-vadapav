@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import OrderButtons from "@/components/OrderButtons";
-import { openingHours } from "@/data/content";
 import { site, CONTACT_PLACEHOLDER } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Location & Hours" };
+export const metadata: Metadata = { title: "Location" };
 
 export default function LocationPage() {
   return (
@@ -34,7 +34,7 @@ export default function LocationPage() {
               <br />
               {site.city}
             </address>
-            <p className="mt-3 text-sm text-charcoal/50">
+            <p className="mt-3 text-sm text-charcoal/55">
               Phone: {site.phone ?? CONTACT_PLACEHOLDER} · WhatsApp:{" "}
               {site.whatsapp ?? CONTACT_PLACEHOLDER}
             </p>
@@ -51,21 +51,31 @@ export default function LocationPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-charcoal p-8 text-cream">
-            <h2 className="font-display text-2xl font-bold">Opening hours</h2>
-            <ul className="mt-4 divide-y divide-cream/10">
-              {openingHours.map((h) => (
-                <li key={h.day} className="flex items-center justify-between py-3 text-sm">
-                  <span className="font-semibold">{h.day}</span>
-                  <span className="text-cream/55">
-                    {h.open ? `${h.open} – ${h.close}` : CONTACT_PLACEHOLDER}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs text-cream/45">
-              Hours may change on holidays — follow us on Instagram for the latest.
-            </p>
+          <div className="flex flex-col justify-between rounded-3xl bg-charcoal p-8 text-cream">
+            <div>
+              <p className="text-xs font-bold tracking-[0.2em] text-brand uppercase">Quick Order</p>
+              <h2 className="mt-2 font-display text-2xl font-bold">Skip the wait at the counter</h2>
+              <p className="mt-3 text-sm leading-relaxed text-cream/70">
+                Browse our complete Amul Butter &amp; Amul Paneer menu, pick your items and pay the
+                exact amount directly via UPI QR.
+              </p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                href="/order"
+                className="rounded-full bg-brand px-6 py-3 text-sm font-bold text-white hover:bg-brand-dark"
+              >
+                Open QR Menu →
+              </Link>
+              <a
+                href={site.instagramUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-cream/25 px-5 py-3 text-sm font-bold text-cream hover:border-brand hover:text-brand"
+              >
+                Instagram ↗
+              </a>
+            </div>
           </div>
         </div>
       </section>

@@ -1,30 +1,32 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Merriweather, Poppins } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  weight: ["500", "600", "700", "800"],
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const merriweather = Merriweather({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-merriweather",
+  weight: ["400", "700", "900"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Rama Vadapav — Mumbai's Original Vada Pav",
+    default: "Rama Vadapav — Swad Jo Dil Ko Chhu Jaye",
     template: "%s | Rama Vadapav",
   },
   description:
-    "Rama Vadapav — hot, fresh Mumbai-style vada pav, snacks and chai. See the menu, find us, or enquire about a franchise.",
+    "Rama Vadapav, Manjalpur Vadodara — freshly made vada pav, Kutchi dabeli, fries, pizza, burgers, frankies and thick shakes prepared with Amul Butter & Amul Paneer.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${poppins.variable} ${merriweather.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

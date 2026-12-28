@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Logo from "@/components/Logo";
 import { formatPrice } from "@/lib/format";
@@ -46,11 +45,9 @@ type ViewStep = "menu" | "checkout" | "payment";
 export default function OrderMenuClient({
   categories,
   products,
-  initialTable,
 }: {
   categories: Category[];
   products: Product[];
-  initialTable: string;
 }) {
   const [step, setStep] = useState<ViewStep>("menu");
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -58,7 +55,6 @@ export default function OrderMenuClient({
   const [cart, setCart] = useState<Record<string, number>>({});
 
   // Customer checkout details (asked AFTER selecting items)
-  const [tableNumber, setTableNumber] = useState(initialTable);
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [notes, setNotes] = useState("");
@@ -160,7 +156,7 @@ export default function OrderMenuClient({
           body: JSON.stringify({
             sessionId: sessionRef.current?.sessionId,
             sessionToken: sessionRef.current?.sessionToken,
-            tableNumber: tableNumber || initialTable || undefined,
+            tableNumber: "Counter",
             customerName: customerName || undefined,
             customerPhone: customerPhone || undefined,
             status,
@@ -179,17 +175,17 @@ export default function OrderMenuClient({
         // Non-fatal background sync.
       }
     },
-    [step, cartEntries, tableNumber, initialTable, customerName, customerPhone],
+    [step, cartEntries, customerName, customerPhone],
   );
 
-  // Debounced live session sync whenever cart, step or table changes.
+  // Debounced live session sync whenever cart or step changes.
   useEffect(() => {
     if (step === "payment") return;
     const t = window.setTimeout(() => {
       void syncSession();
     }, 450);
     return () => window.clearTimeout(t);
-  }, [cart, step, tableNumber, syncSession]);
+  }, [cart, step, syncSession]);
 
   // Heartbeat every 20s so owner sees who is actively on the menu.
   useEffect(() => {
@@ -240,10 +236,6 @@ export default function OrderMenuClient({
       setError("Please select at least one item.");
       return;
     }
-    if (!tableNumber.trim()) {
-      setError("Please enter your table number.");
-      return;
-    }
     if (customerName.trim().length < 2) {
       setError("Please enter your name for the order.");
       return;
@@ -257,7 +249,7 @@ export default function OrderMenuClient({
         body: JSON.stringify({
           sessionId: sessionRef.current?.sessionId,
           sessionToken: sessionRef.current?.sessionToken,
-          tableNumber: tableNumber.trim(),
+          tableNumber: "Counter",
           customerName: customerName.trim(),
           customerPhone: customerPhone.trim() || undefined,
           notes: notes.trim() || undefined,
@@ -352,15 +344,10 @@ export default function OrderMenuClient({
       {/* Compact sticky mobile header */}
       <header className="sticky top-0 z-30 border-b border-orange-100 bg-cream/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="shrink-0">
+          <div className="shrink-0">
             <Logo />
-          </Link>
+          </div>
           <div className="flex items-center gap-2">
-            {(tableNumber || initialTable) && (
-              <span className="rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-maroon ring-1 ring-orange-200">
-                Table {tableNumber || initialTable}
-              </span>
-            )}
             {step === "checkout" && (
               <button
                 type="button"
@@ -392,8 +379,22 @@ export default function OrderMenuClient({
                 Fresh off the tawa
               </h1>
               <p className="mt-1 text-sm text-charcoal/65">
-                Select your items first — we&apos;ll ask for your table number and name at checkout.
+                Pick your items first — then enter your name and pay directly via UPI QR.
               </p>
+              <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-bold text-maroon">
+                <span className="rounded-full bg-brand-light px-3 py-1 ring-1 ring-orange-200">
+                  Prepared with Amul Butter
+                </span>
+                <span className="rounded-full bg-brand-light px-3 py-1 ring-1 ring-orange-200">
+                  Amul Paneer
+                </span>
+                <span className="rounded-full bg-brand-light px-3 py-1 ring-1 ring-orange-200">
+                  Extra Cheese ₹30
+                </span>
+                <span className="rounded-full bg-brand-light px-3 py-1 ring-1 ring-orange-200">
+                  Cold Drink on MRP
+                </span>
+              </div>
             </div>
 
             {!anyPriced && (
@@ -654,40 +655,22 @@ export default function OrderMenuClient({
               onSubmit={handleConfirmOrder}
               className="space-y-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-orange-100"
             >
-              <h2 className="font-display text-lg font-bold">Where should we serve it?</h2>
+              <h2 className="font-display text-lg font-bold">Your details</h2>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="tableNumber" className="mb-1 block text-xs font-bold text-charcoal/70 uppercase">
-                    Table Number *
-                  </label>
-                  <input
-                    id="tableNumber"
-                    name="tableNumber"
-                    type="text"
-                    required
-                    value={tableNumber}
-                    onChange={(e) => setTableNumber(e.target.value)}
-                    placeholder="e.g. 4"
-                    className="w-full rounded-2xl border border-orange-200 bg-cream/40 px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="customerName" className="mb-1 block text-xs font-bold text-charcoal/70 uppercase">
-                    Name for Order *
-                  </label>
-                  <input
-                    id="customerName"
-                    name="customerName"
-                    type="text"
-                    required
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="Your name"
-                    className="w-full rounded-2xl border border-orange-200 bg-cream/40 px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
-                  />
-                </div>
+              <div>
+                <label htmlFor="customerName" className="mb-1 block text-xs font-bold text-charcoal/70 uppercase">
+                  Name for Order *
+                </label>
+                <input
+                  id="customerName"
+                  name="customerName"
+                  type="text"
+                  required
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                  placeholder="Your name"
+                  className="w-full rounded-2xl border border-orange-200 bg-cream/40 px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+                />
               </div>
 
               <div>
@@ -715,7 +698,7 @@ export default function OrderMenuClient({
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="e.g. Less spicy, extra green chutney"
+                  placeholder="e.g. Pizza topping choice, less spicy, extra cheese"
                   className="w-full rounded-2xl border border-orange-200 bg-cream/40 px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
                 />
               </div>
@@ -758,7 +741,7 @@ export default function OrderMenuClient({
                   Order {activeOrder.order.order_code}
                 </span>
                 <span className="text-xs font-semibold text-white/80">
-                  Table {activeOrder.order.table_number} · {activeOrder.order.customer_name}
+                  Counter Pickup · {activeOrder.order.customer_name}
                 </span>
               </div>
               <h1 className="mt-3 font-display text-2xl font-bold">

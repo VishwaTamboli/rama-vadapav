@@ -3,24 +3,11 @@ import { getCategories, getProducts } from "@/lib/repositories/content";
 
 export const dynamic = "force-dynamic";
 
-export default async function OrderPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ table?: string }>;
-}) {
-  const [{ table }, categories, products] = await Promise.all([
-    searchParams,
+export default async function OrderPage() {
+  const [categories, products] = await Promise.all([
     getCategories(),
     getProducts(),
   ]);
 
-  const initialTable = typeof table === "string" ? table.trim().slice(0, 20) : "";
-
-  return (
-    <OrderMenuClient
-      categories={categories}
-      products={products}
-      initialTable={initialTable}
-    />
-  );
+  return <OrderMenuClient categories={categories} products={products} />;
 }

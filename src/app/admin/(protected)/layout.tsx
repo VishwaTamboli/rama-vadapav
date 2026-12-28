@@ -5,7 +5,7 @@ import { logoutAction } from "../login/actions";
 const nav = [
   { href: "/admin", label: "Dashboard", icon: "◈" },
   { href: "/admin/orders", label: "Live Orders", icon: "⚡" },
-  { href: "/admin/qr", label: "Table QRs & UPI", icon: "▣" },
+  { href: "/admin/qr", label: "Menu QR & UPI", icon: "▣" },
   { href: "/admin/products", label: "Products", icon: "🍔" },
   { href: "/admin/categories", label: "Categories", icon: "☰" },
   { href: "/admin/gallery", label: "Gallery", icon: "▤" },

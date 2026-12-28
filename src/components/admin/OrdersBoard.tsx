@@ -226,7 +226,7 @@ export default function OrdersBoard() {
           <p className="mt-4 text-sm text-charcoal/50">Loading active diners...</p>
         ) : (data?.activeSessions.length ?? 0) === 0 ? (
           <div className="mt-4 rounded-2xl border border-dashed border-orange-200 bg-brand-light/40 p-6 text-center text-sm text-charcoal/55">
-            No one is currently browsing the QR menu. Scan a QR from <strong>Table QRs &amp; UPI</strong> or open <code>/order?table=1</code> to test.
+            No one is currently browsing the QR menu. Open <strong>Menu QR &amp; UPI</strong> or visit <code>/order</code> to test.
           </div>
         ) : (
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -237,7 +237,9 @@ export default function OrdersBoard() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-base font-bold">
-                    {s.table_number ? `Table ${s.table_number}` : "Walk-in / Menu"}
+                    {s.table_number && s.table_number !== "Counter"
+                      ? `Table ${s.table_number}`
+                      : "Active on Menu"}
                   </span>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
@@ -341,7 +343,9 @@ export default function OrdersBoard() {
                           {order.order_code}
                         </span>
                         <span className="rounded-full bg-brand-light px-3 py-1 text-xs font-bold text-maroon">
-                          Table {order.table_number}
+                          {order.table_number && order.table_number !== "Counter"
+                            ? `Table ${order.table_number}`
+                            : "Counter Order"}
                         </span>
                         <span className="text-xs text-charcoal/50">
                           {relativeTime(order.created_at)}
